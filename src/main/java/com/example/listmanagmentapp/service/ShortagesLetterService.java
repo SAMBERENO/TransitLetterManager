@@ -56,7 +56,7 @@ public class ShortagesLetterService {
                         sheet.getRow(rowInExcel).getCell(1).setCellValue(nrZlecenia[0]);
                         sheet.getRow(rowInExcel).getCell(2).setCellValue(recordsJson.get(rowInData).nrWyrobu());
                         sheet.getRow(rowInExcel).getCell(3).setCellValue(recordsJson.get(rowInData).dataProdukcji());
-                        sheet.getRow(rowInExcel).getCell(5).setCellValue(recordsJson.get(rowInData).sumaUszczelek());
+                        sheet.getRow(rowInExcel).getCell(5).setCellValue(recordsJson.get(rowInData).sumaUszczelek() + recordsJson.get(rowInData).niezgodnosci());
                         for (Integer e : recordsJson.get(rowInData).braki().getValues()) {
                             if (e != 0) {
                                 sheet.getRow(rowInExcel).getCell(excelDamagedCell).setCellValue(e);

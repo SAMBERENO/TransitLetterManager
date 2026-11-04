@@ -59,7 +59,7 @@ public class TransitLetterService {
                     sheet.getRow(rowInExcel).getCell(2).setCellValue(nrZlecenia[0]);
                 }
                 pudla = new StringBuilder().append(nrZlecenia[1]).append(pudla).toString();
-                sheet.getRow(rowInExcel).getCell(3).setCellValue(sumaDobrychUszczelek += recordsJson.get(rowInData).sumaUszczelek() - recordsJson.get(rowInData).sumaBrakow());
+                sheet.getRow(rowInExcel).getCell(3).setCellValue(sumaDobrychUszczelek += recordsJson.get(rowInData).sumaUszczelek() - recordsJson.get(rowInData).sumaBrakow() + recordsJson.get(rowInData).niezgodnosci());
                 sheet.getRow(rowInExcel).getCell(4).setCellValue(sumaBrakow += recordsJson.get(rowInData).sumaBrakow());
                 sheet.getRow(rowInExcel).getCell(8).setCellValue(sumaNiezgodnosci += recordsJson.get(rowInData).niezgodnosci());
                 sheet.getRow(rowInExcel).getCell(7).setCellValue(pudla);
