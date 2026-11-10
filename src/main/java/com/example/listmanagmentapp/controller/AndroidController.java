@@ -90,6 +90,16 @@ public class AndroidController {
         }
     }
 
+    @DeleteMapping("/deleteRecords")
+    public ResponseEntity<?> deleteRecords(@RequestBody String json) {
+        try {
+            dbRepository.deleteRecords(json);
+            return ResponseEntity.ok("Usunięto pozycje");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Błąd: " + e.getMessage());
+        }
+    }
+
     @DeleteMapping("/usun")
     public ResponseEntity<?> deleteAll() {
         try {
