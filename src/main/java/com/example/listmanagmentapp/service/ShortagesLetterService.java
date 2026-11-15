@@ -46,7 +46,7 @@ public class ShortagesLetterService {
                 XSSFWorkbook workbook = createShortagesLetter();
                 Sheet sheet = workbook.getSheetAt(0);
                 int rowInExcel = 6;
-                for (int i = 0; i < 26; i++) {
+                for (int i = 0; i < 14; i++) {
                     if (rowInData < recordsJson.size()) {
                         int excelDamagedCell = 7;
                         rowInExcel += 2;
@@ -83,12 +83,12 @@ public class ShortagesLetterService {
         try {
             List<XSSFWorkbook> oldExcelSheets = createShortagesLetterInsiders();
             List<XSSFWorkbook> newExcelSheets = new ArrayList<>();
+            int rowInData = 0;
             for (XSSFWorkbook workbook : oldExcelSheets) {
                 Sheet sheet = workbook.getSheetAt(1);
                 List<RecordsJson> recordsJson = dbRepository.readZatwierdzone();
-                int rowInData = 0;
                 int rowInExcel = 6;
-                for (int i = 0; i < 26; i++) {
+                for (int i = 0; i < 14; i++) {
                     if (rowInData < recordsJson.size()) {
                         int excelDamagedCell = 5;
                         rowInExcel += 2;
@@ -99,7 +99,6 @@ public class ShortagesLetterService {
                             }
                             excelDamagedCell++;
                         }
-
                         rowInData++;
                     } else {
                         break;
