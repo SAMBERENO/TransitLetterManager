@@ -25,9 +25,9 @@ public class ConfigurationFileReader {
         return properties.getProperty("ShortagesLetterInputPath");
     }
 
-    public String getLettersOutputPath() {
-        return properties.getProperty("LettersOutputPath");
-    }
+    public String getLettersOutputPath() {return properties.getProperty("LettersOutputPath");}
+
+    public static String getFaultyPDFsFolderPath() {return properties.getProperty("FaultyPDFsFolderPath");}
 
     public static String getPDFsFolderPath() { return properties.getProperty("FolderWithPDFs"); }
 

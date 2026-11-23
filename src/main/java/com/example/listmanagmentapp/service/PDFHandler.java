@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.Comparator;
 
 @Service
@@ -20,6 +21,12 @@ public class PDFHandler {
                 .max(Comparator.comparingLong(e -> e.toFile().lastModified()))
                 .orElseThrow();
         return file.toString();
+    }
+
+    public void moveFaultyPDF() throws IOException {
+        LocalDate now = LocalDate.now();
+        Path path = Path.of(returnPDF());
+        Files.move(path, Path.of(ConfigurationFileReader.getFaultyPDFsFolderPath() + now + ".pdf"));
     }
 
     public void removeUsedPDF() throws IOException {

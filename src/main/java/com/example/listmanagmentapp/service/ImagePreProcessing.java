@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.util.ArrayList;
@@ -27,7 +28,6 @@ public class ImagePreProcessing {
 
     private Mat returnedImage;
 
-    //Zmienić sposób przekazania zdjęcia z .pdf na .jpg
     private void returnImage() {
         try (PDDocument document = Loader.loadPDF(new File(pdfHandler.returnPDF()))) {
             PDFRenderer renderer = new PDFRenderer(document);
@@ -83,7 +83,6 @@ public class ImagePreProcessing {
                 BufferedImage bufferedImage = ImageIO.read(new ByteArrayInputStream(byteArray));
                 bufferedImageList.add(bufferedImage);
             }
-            pdfHandler.removeUsedPDF();
             return bufferedImageList;
         } catch (Exception e) {
             System.out.println("getBufferedImageList() exception: " + e.getMessage());

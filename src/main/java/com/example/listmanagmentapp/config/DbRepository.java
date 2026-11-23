@@ -99,8 +99,8 @@ public class DbRepository {
 
     public void deleteRecords(String json) {
         String query = "DELETE FROM DaneJson WHERE nrZlecenia = ?";
-        NrZleceniaiPudlaTable nrZleceniaiPudlaTable = objectMapper.readValue(json, NrZleceniaiPudlaTable.class);
-        for (String nrZleceniaiPudla : nrZleceniaiPudlaTable.nrZleceniaiPudla()) {
+        String[] nrZleceniaiPudlaTable = objectMapper.readValue(json, String[].class);
+        for (String nrZleceniaiPudla : nrZleceniaiPudlaTable) {
             jdbcTemplate.update(query, nrZleceniaiPudla);
         }
     }
