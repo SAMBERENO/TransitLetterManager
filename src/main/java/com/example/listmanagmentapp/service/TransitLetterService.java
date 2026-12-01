@@ -43,11 +43,12 @@ public class TransitLetterService {
             int sumaBrakow = 0;
             int sumaNiezgodnosci = 0;
             String pudla = "";
+            String splitedNrZlecenia = "";
             for(int i = 0; i < 12; i++) {
                 if (rowInData < recordsJson.size()) {
                     String nrZleceniaiPudla = recordsJson.get(rowInData).nrZleceniaiPudla();
                     String[] nrZlecenia = nrZleceniaiPudla.split("[$]");
-                if (rowInData != 0 && recordsJson.get(rowInData).nrWyrobu().matches(recordsJson.get(rowInData - 1).nrWyrobu())) {
+                if (rowInData != 0 && nrZlecenia[0].matches(splitedNrZlecenia)) {
                     pudla = "," + pudla;
                 } else {
                     rowInExcel++;
@@ -66,6 +67,7 @@ public class TransitLetterService {
                 if (recordsJson.get(rowInData).kz()) {
                     sheet.getRow(rowInExcel).getCell(9).setCellValue("KZ");
                 }
+                splitedNrZlecenia =  nrZlecenia[0];
                 rowInData++;
             } else {
                     break;

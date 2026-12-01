@@ -31,7 +31,6 @@ public class ZXingCodeReader {
             List<BufferedImage> bufferedImageList = imagePreProcessing.getBufferedImageList();
             List<Result[]> resultList = new ArrayList<>();
             Map<DecodeHintType, Object> hints = new EnumMap<>(DecodeHintType.class);
-            hints.put(DecodeHintType.TRY_HARDER, Boolean.TRUE);
             hints.put(DecodeHintType.POSSIBLE_FORMATS, List.of(BarcodeFormat.CODE_39));
             for (BufferedImage bufferedImage : bufferedImageList) {
                 try {
